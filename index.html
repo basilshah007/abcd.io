@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A to Z Kids</title>
+
+  <style>
+    :root{
+      --ink:#1f2a37;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --shadow: 0 18px 40px rgba(0,0,0,.12);
+      --radius: 24px;
+      --accent: #7c3aed;
+      --accent2:#22c55e;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-rounded, "Comic Sans MS", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--ink);
+      min-height:100vh;
+
+      /* Fun background */
+      background:
+        radial-gradient(circle at 10% 10%, rgba(34,197,94,.22), transparent 40%),
+        radial-gradient(circle at 90% 20%, rgba(124,58,237,.22), transparent 45%),
+        radial-gradient(circle at 20% 80%, rgba(251,191,36,.25), transparent 45%),
+        radial-gradient(circle at 80% 85%, rgba(59,130,246,.18), transparent 45%),
+        linear-gradient(180deg, #ffffff, #f6fbff);
+    }
+
+    header{
+      padding: 20px 16px 10px;
+      text-align:center;
+    }
+
+    .title{
+      margin:0;
+      font-size: clamp(30px, 3.4vw, 46px);
+      letter-spacing: .5px;
+      text-shadow: 0 2px 0 rgba(0,0,0,.06);
+    }
+
+    .baby{
+      margin: 8px 0 0;
+      font-size: clamp(20px, 2.3vw, 30px);
+      font-weight: 900;
+      display:inline-block;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(124,58,237,.18), rgba(34,197,94,.18));
+      border: 2px dashed rgba(0,0,0,.12);
+      animation: wiggle 2.2s infinite ease-in-out;
+    }
+
+    @keyframes wiggle{
+      0%,100%{ transform: rotate(-1deg) scale(1); }
+      50%{ transform: rotate(1deg) scale(1.02); }
+    }
+
+    .subtitle{
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .wrap{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 14px;
+      display:grid;
+      gap:16px;
+      grid-template-columns: 1.15fr .85fr;
+    }
+    @media (max-width: 920px){
+      .wrap{grid-template-columns: 1fr;}
+    }
+
+    .card{
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 2px solid rgba(0,0,0,.06);
+      padding: 18px;
+    }
+
+    /* Progress */
+    .progressWrap{
+      margin-top: 12px;
+      background: rgba(0,0,0,.06);
+      border-radius: 999px;
+      overflow:hidden;
+      height: 14px;
+      border: 2px solid rgba(0,0,0,.06);
+    }
+    .progressBar{
+      height:100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent2), #f59e0b, var(--accent));
+      border-radius: 999px;
+      transition: width .25s ease;
+    }
+
+    /* Big viewer */
+    .big{
+      display:grid;
+      gap: 14px;
+      grid-template-columns: 150px 1fr;
+      align-items:center;
+    }
+    @media (max-width: 520px){
+      .big{grid-template-columns: 1fr;}
+    }
+
+    .letterBubble{
+      width: 150px;
+      height: 150px;
+      border-radius: 999px;
+      display:grid;
+      place-items:center;
+      font-weight: 1000;
+      font-size: 86px;
+      color:#fff;
+      background: linear-gradient(135deg, var(--accent), #ef4444);
+      box-shadow: 0 18px 28px rgba(124,58,237,.25);
+      border: 6px solid rgba(255,255,255,.7);
+      user-select:none;
+      margin: 0 auto;
+      animation: pop .9s ease;
+    }
+
+    @keyframes pop{
+      from{transform: scale(.92);}
+      to{transform: scale(1);}
+    }
+
+    .wordBox{
+      text-align:center;
+    }
+
+    .word{
+      margin:0;
+      font-size: clamp(30px, 3.2vw, 46px);
+      font-weight: 1000;
+    }
+
+    /* BIG emoji/symbol */
+    .emoji{
+      display:block;
+      font-size: 140px; /* change this if you want bigger/smaller */
+      line-height: 1;
+      margin: 10px 0 6px;
+      filter: drop-shadow(0 10px 14px rgba(0,0,0,.12));
+      animation: bounce 1.6s infinite ease-in-out;
+      user-select:none;
+    }
+
+    @keyframes bounce{
+      0%,100%{ transform: translateY(0); }
+      50%{ transform: translateY(-8px); }
+    }
+
+    .fact{
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.4;
+    }
+
+    .controls{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      justify-content:center;
+      margin-top: 14px;
+    }
+
+    button{
+      border:0;
+      border-radius: 18px;
+      padding: 14px 16px;
+      font-weight: 1000;
+      font-size: 16px;
+      cursor:pointer;
+      box-shadow: 0 14px 22px rgba(0,0,0,.10);
+      transition: transform .06s ease, filter .15s ease;
+    }
+    button:active{transform: translateY(2px)}
+    .btnPrimary{ background: linear-gradient(135deg, var(--accent2), #16a34a); color:#fff; }
+    .btnAccent{ background: linear-gradient(135deg, var(--accent), #3b82f6); color:#fff; }
+    .btnSoft{ background: #f3f4f6; color: var(--ink); border: 2px solid rgba(0,0,0,.06); }
+
+    /* Grid */
+    .gridTitle{
+      display:flex;
+      gap: 10px;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      margin-bottom: 12px;
+    }
+    .gridTitle h2{
+      margin:0;
+      font-size: 18px;
+    }
+    .search{
+      width: 180px;
+      border:2px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 12px 12px;
+      outline:none;
+      font-weight:800;
+    }
+    @media (max-width: 420px){
+      .search{width:100%;}
+    }
+
+    .tiles{
+      display:grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 520px){
+      .tiles{grid-template-columns: repeat(4, 1fr);}
+    }
+
+    .tile{
+      border-radius: 18px;
+      padding: 12px 10px;
+      background: #fff;
+      border: 2px solid rgba(0,0,0,.06);
+      cursor:pointer;
+      text-align:center;
+      user-select:none;
+      box-shadow: 0 10px 16px rgba(0,0,0,.08);
+      transition: transform .08s ease, border-color .2s ease;
+    }
+    .tile:hover{transform: translateY(-2px);}
+    .tile .L{font-size: 26px; font-weight: 1000;}
+    .tile .w{font-size: 12px; color:var(--muted); margin-top:4px; font-weight:900;}
+    .tile.active{
+      outline: 4px solid rgba(0,0,0,.10);
+      border-color: rgba(124,58,237,.35);
+      transform: translateY(-2px);
+    }
+
+    footer{
+      text-align:center;
+      color: var(--muted);
+      padding: 14px 16px 22px;
+      font-size: 13px;
+    }
+    .hint{
+      margin-top:10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .kbd{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      background:#f3f4f6;
+      padding: 2px 6px;
+      border-radius: 8px;
+      border:1px solid #e5e7eb;
+      color:#111827;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1 class="title">A to Z Kids</h1>
+    <div class="baby">👶 Ozil Tanish</div>
+    <p class="subtitle">Click a letter • Press <span class="kbd">←</span> <span class="kbd">→</span> • Type A–Z</p>
+  </header>
+
+  <main class="wrap">
+    <!-- Big Viewer -->
+    <section class="card" aria-live="polite">
+      <div class="big">
+        <div class="letterBubble" id="bigLetter">A</div>
+
+        <div class="wordBox">
+          <h2 class="word" id="bigWord">Apple</h2>
+          <div class="emoji" id="bigEmoji">🍎</div>
+          <p class="fact" id="bigFact">Apples can be red, green, or yellow!</p>
+
+          <div class="controls">
+            <button class="btnSoft" id="prevBtn">⬅️ Previous</button>
+            <button class="btnSoft" id="nextBtn">Next ➡️</button>
+            <button class="btnAccent" id="randomBtn">🎲 Random</button>
+            <button class="btnPrimary" id="speakBtn">🔊 Say it!</button>
+          </div>
+
+          <div class="progressWrap" title="Learning progress">
+            <div class="progressBar" id="progressBar"></div>
+          </div>
+
+          <p class="hint">Tip: Search a word, like “cat”.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- A-Z Grid -->
+    <aside class="card">
+      <div class="gridTitle">
+        <h2>Pick a letter</h2>
+        <input class="search" id="search" placeholder="Search (apple...)" />
+      </div>
+      <div class="tiles" id="tiles"></div>
+    </aside>
+  </main>
+
+  <footer>
+    Made with ❤️ for <strong>Ozil Tanish</strong>
+  </footer>
+
+  <script>
+    const AZ = [
+      {L:"A", word:"Apple", emoji:"🍎", fact:"Apples can be red, green, or yellow!"},
+      {L:"B", word:"Ball", emoji:"⚽", fact:"A ball can bounce because it’s round."},
+      {L:"C", word:"Cat", emoji:"🐱", fact:"Cats use whiskers to feel around them."},
+      {L:"D", word:"Dog", emoji:"🐶", fact:"Dogs have an amazing sense of smell."},
+      {L:"E", word:"Elephant", emoji:"🐘", fact:"Elephants are the largest land animals."},
+      {L:"F", word:"Fish", emoji:"🐟", fact:"Fish breathe underwater using gills."},
+      {L:"G", word:"Giraffe", emoji:"🦒", fact:"Giraffes have very long necks to reach leaves."},
+      {L:"H", word:"Hat", emoji:"🎩", fact:"Hats can keep you warm or shade you from sun."},
+      {L:"I", word:"Ice cream", emoji:"🍦", fact:"Ice cream is a cold sweet treat."},
+      {L:"J", word:"Jellyfish", emoji:"🪼", fact:"Jellyfish can glow in the ocean."},
+      {L:"K", word:"Kite", emoji:"🪁", fact:"Kites fly best when the wind is steady."},
+      {L:"L", word:"Lion", emoji:"🦁", fact:"A lion’s roar can be heard from far away."},
+      {L:"M", word:"Moon", emoji:"🌙", fact:"The Moon changes shape in the sky (phases)."},
+      {L:"N", word:"Nest", emoji:"🪺", fact:"Birds build nests to keep eggs safe."},
+      {L:"O", word:"Orange", emoji:"🍊", fact:"Oranges are full of vitamin C."},
+      {L:"P", word:"Penguin", emoji:"🐧", fact:"Penguins can’t fly, but they swim great!"},
+      {L:"Q", word:"Queen", emoji:"👑", fact:"A queen wears a crown."},
+      {L:"R", word:"Rainbow", emoji:"🌈", fact:"Rainbows appear when sunlight shines through rain."},
+      {L:"S", word:"Sun", emoji:"☀️", fact:"The Sun is a star that gives us light and heat."},
+      {L:"T", word:"Tiger", emoji:"🐯", fact:"Every tiger has unique stripes."},
+      {L:"U", word:"Umbrella", emoji:"☂️", fact:"Umbrellas help keep you dry in rain."},
+      {L:"V", word:"Violin", emoji:"🎻", fact:"A violin makes music with strings and a bow."},
+      {L:"W", word:"Whale", emoji:"🐋", fact:"Whales are mammals and breathe air."},
+      {L:"X", word:"Xylophone", emoji:"🎶", fact:"A xylophone makes sound when you tap its bars."},
+      {L:"Y", word:"Yak", emoji:"🐂", fact:"Yaks live in cold mountain areas."},
+      {L:"Z", word:"Zebra", emoji:"🦓", fact:"No two zebras have the same stripes."},
+    ];
+
+    const bigLetter = document.getElementById("bigLetter");
+    const bigWord   = document.getElementById("bigWord");
+    const bigEmoji  = document.getElementById("bigEmoji");
+    const bigFact   = document.getElementById("bigFact");
+    const tilesEl   = document.getElementById("tiles");
+    const searchEl  = document.getElementById("search");
+    const progress  = document.getElementById("progressBar");
+
+    let currentIndex = 0;
+
+    function setTheme(index){
+      const hue = (index * 23) % 360;
+      document.documentElement.style.setProperty("--accent", `hsl(${hue} 75% 45%)`);
+      document.documentElement.style.setProperty("--accent2", `hsl(${(hue+90)%360} 70% 40%)`);
+    }
+
+    function show(index){
+      currentIndex = (index + AZ.length) % AZ.length;
+      const item = AZ[currentIndex];
+
+      bigLetter.textContent = item.L;
+      bigWord.textContent = item.word;
+      bigEmoji.textContent = item.emoji;
+      bigFact.textContent = item.fact;
+
+      setTheme(currentIndex);
+      highlightTile(item.L);
+
+      // progress (A=1 … Z=26)
+      const pct = ((currentIndex + 1) / AZ.length) * 100;
+      progress.style.width = pct.toFixed(0) + "%";
+
+      document.title = `A to Z Kids — ${item.L} for ${item.word}`;
+    }
+
+    function speakCurrent(){
+      const item = AZ[currentIndex];
+      const text = `${item.L}. ${item.word}. ${item.fact}`;
+      if (!("speechSynthesis" in window)) {
+        alert("Sorry, your browser doesn't support speech!");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.rate = 0.95;
+      u.pitch = 1.1;
+      window.speechSynthesis.speak(u);
+    }
+
+    function highlightTile(letter){
+      document.querySelectorAll(".tile").forEach(t => {
+        t.classList.toggle("active", t.dataset.letter === letter);
+      });
+    }
+
+    function buildTiles(filter=""){
+      tilesEl.innerHTML = "";
+      const f = filter.trim().toLowerCase();
+      const list = AZ.filter(x => !f || x.L.toLowerCase().includes(f) || x.word.toLowerCase().includes(f));
+
+      list.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "tile";
+        div.dataset.letter = item.L;
+        div.innerHTML = `<div class="L">${item.L}</div><div class="w">${item.word}</div>`;
+        div.addEventListener("click", () => show(AZ.findIndex(x => x.L === item.L)));
+        tilesEl.appendChild(div);
+      });
+
+      highlightTile(AZ[currentIndex].L);
+    }
+
+    // Buttons
+    document.getElementById("prevBtn").addEventListener("click", () => show(currentIndex - 1));
+    document.getElementById("nextBtn").addEventListener("click", () => show(currentIndex + 1));
+    document.getElementById("randomBtn").addEventListener("click", () => show(Math.floor(Math.random() * AZ.length)));
+    document.getElementById("speakBtn").addEventListener("click", speakCurrent);
+
+    // Search
+    searchEl.addEventListener("input", (e) => buildTiles(e.target.value));
+
+    // Keyboard
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") show(currentIndex - 1);
+      else if (e.key === "ArrowRight") show(currentIndex + 1);
+      else if (/^[a-z]$/i.test(e.key)) {
+        const L = e.key.toUpperCase();
+        const idx = AZ.findIndex(x => x.L === L);
+        if (idx !== -1) show(idx);
+      }
+    });
+
+    // Init
+    buildTiles();
+    show(0);
+  </script>
+</body>
+</html>
